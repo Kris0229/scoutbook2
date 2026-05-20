@@ -1,0 +1,64 @@
+/* ─────────────────────────────────────────────────────────
+   Baseball Scout — design tokens
+   Aesthetic: ballpark field texture (clay + grass + chalk)
+───────────────────────────────────────────────────────── */
+
+:root {
+  /* surfaces */
+  --paper:       #F4ECDA;   /* scorebook paper */
+  --paper-2:     #EADFC6;
+  --ink:         #1B2230;   /* dark navy ink */
+  --ink-soft:    #495267;
+  --ink-mute:    #8A8E99;
+  --chalk:       #FBF7EE;
+
+  /* field */
+  --clay:        #B97744;   /* infield dirt */
+  --clay-deep:   #8E5832;
+  --clay-soft:   #D69869;
+  --grass:       #4D7B3A;
+  --grass-deep:  #355E27;
+  --grass-soft:  #7AA15F;
+  --foul-line:   #F4ECDA;
+
+  /* accents */
+  --strike:      #2F7D4F;   /* MLB-green for strike */
+  --ball:        #C24C2F;   /* baseball red for ball */
+  --warn:        #C7912A;   /* gold for foul/HBP */
+  --plate:       #ECE4D2;
+
+  /* shadows */
+  --shadow-sm: 0 1px 0 rgba(27,34,48,.04), 0 1px 2px rgba(27,34,48,.06);
+  --shadow-md: 0 4px 14px rgba(27,34,48,.10), 0 1px 3px rgba(27,34,48,.06);
+  --shadow-lg: 0 18px 40px rgba(27,34,48,.16);
+
+  /* type */
+  --f-display: "Oswald", "Noto Sans TC", system-ui, sans-serif;
+  --f-body:    "Noto Sans TC", "Oswald", system-ui, sans-serif;
+  --f-mono:    "JetBrains Mono", "Oswald", ui-monospace, monospace;
+}
+
+/* paper grain — used inside artboards behind the device */
+.field-grain {
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,0.4), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0 1px, transparent 1px 3px),
+    var(--paper);
+}
+
+/* tiny noise overlay (clay grit) — applied to clay/grass surfaces */
+.grit::before {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    radial-gradient(rgba(0,0,0,0.5) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(255,255,255,0.3) 0.5px, transparent 0.5px);
+  background-size: 5px 5px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+  mix-blend-mode: overlay;
+}
+
+/* common button reset */
+.btn { font-family: var(--f-body); cursor: pointer; }
