@@ -234,7 +234,6 @@ const SCREENS = [
   { id: "record-a-loc",   group: "比賽記錄",   label: "A · 選類型 → 球場落點", render: () => <RecordA showFieldLocation/> },
   { id: "record-a-memo",  group: "比賽記錄",   label: "A · FAB → 加入 Memo", render: () => <RecordA showMemo/> },
   { id: "record-a-menu",  group: "比賽記錄",   label: "A · ⋯ 操作選單",      render: () => <RecordA showGameMenu gameMenuIndex={0}/> },
-  { id: "record-b",       group: "比賽記錄",   label: "B · 進階 (Advanced)", render: () => <RecordB/> },
 
   // ── Stats / Heat ──
   { id: "stats-1",        group: "比賽結算",   label: "① 戰績結算 (我方)",    render: () => <StatsSummary activeTab={0} selectedRow={2}/> },
@@ -249,7 +248,7 @@ const GROUPS = [...new Set(SCREENS.map(s => s.group))];
 const DARK_SCREENS = new Set([
   "signin","signin-loading","signin-chooser",
   "scout-ai","scout-zone","scout-pitch","scout-hand","scout-count","scout-spray",
-  "record-a","record-a-wheel","record-a-batted","record-a-loc","record-a-memo","record-a-menu","record-b",
+  "record-a","record-a-wheel","record-a-batted","record-a-loc","record-a-memo","record-a-menu",
   "stats-1","stats-2","stats-heat",
 ]);
 
@@ -382,7 +381,7 @@ function App() {
             { label: "球員資料庫",           screens: ["players-all","players-search","players-team"] },
             { label: "球探報告 (AI 置頂)",   screens: ["scout-ai","scout-zone","scout-pitch","scout-hand","scout-count","scout-spray"] },
             { label: "設定 Wizard",          screens: ["setup-1","setup-2","setup-2a","setup-2b","setup-3","setup-4"] },
-            { label: "比賽記錄",             screens: ["record-a","record-a-wheel","record-a-batted","record-a-loc","record-a-memo","record-a-menu","record-b"] },
+            { label: "比賽記錄",             screens: ["record-a","record-a-wheel","record-a-batted","record-a-loc","record-a-memo","record-a-menu"] },
             { label: "比賽結算 + 熱區",      screens: ["stats-1","stats-2","stats-heat"] },
           ].map(flow => {
             const active = flow.screens.includes(screen.id);
